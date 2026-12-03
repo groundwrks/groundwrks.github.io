@@ -471,6 +471,25 @@ a:focus-visible,button:focus-visible{outline:2px solid #123ec3;outline-offset:3p
   .assess .cta .cof{display:none}
   #aboutPop .close{top:14px;right:12px;padding:10px 12px;border-radius:999px;background:rgba(10,15,30,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:.9}
 }
+/* ---------- touch: same look, better handling on phones and tablets ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,.cell{-webkit-tap-highlight-color:transparent}
+@supports(height:100svh){.stick{height:100svh}}   /* the intro centres in the visible screen, not behind the browser toolbar */
+.cells,.tabs,.fw{overscroll-behavior-x:contain}   /* a sideways swipe stays in the carousel, it doesn't go back a page */
+#aboutPop{overscroll-behavior:contain}
+#aboutPop.open::before,#aboutPop.open::after{will-change:transform}   /* the blurred drift moves as one layer instead of re-blurring each frame */
+.detail{scroll-margin-top:80px}
+/* bigger tap areas without moving anything: padding grows the target, the matching negative margin keeps the layout */
+@media(pointer:coarse){nav .side a:not(.cta){padding:16px 0;margin:-16px 0}.inkfoot footer .links a{padding:14px 0;margin:-14px 0}}
+/* no sticky hover after a tap */
+@media(hover:none){
+  .cell:not(.on):hover{background:transparent}
+  .cell:not(.on):hover .arr{background:transparent;color:#091e5d;border-color:rgba(9,30,93,.22)}
+  .cell .caps li:hover{padding-left:0;color:#1f2740}
+  .cell.on .caps li:hover{color:#1b2233}
+  .brew:hover b{background:#091e5d;transform:none}
+}
+@media(hover:none) and (max-width:860px){.cells .cell:not(.on):hover{background:rgba(255,255,255,.4)}}
 </style>
 </head>
 <body>
@@ -950,7 +969,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #123ec3;outline-offset:3p
   /* keylines follow the scroll: they draw as the user moves down, build the pillar boxes, then the content fades in */
   {const brew=document.getElementById('brew'),foot=document.querySelector('.inkfoot'),pil=document.getElementById('pillars'),cl=pil.querySelector('.cells'),vs=[...cl.querySelectorAll('.gl.v')],hs=[...cl.querySelectorAll('.gl.h')],cs=[...cl.querySelectorAll('.cell')];
    const c01=x=>Math.max(0,Math.min(1,x)),ez=x=>x*x*(3-2*x);let gv=0;   /* the coffee badge never shows during the intro: it fades in 5s after the homepage has settled */
-   const lonC=document.getElementById('londonC');
+   const lonC=document.getElementById('londonC'),acta=document.querySelector('.assess .cta');
    (function loop(){const vh=innerHeight,pr=pil.getBoundingClientRect(),cr=cl.getBoundingClientRect();
      const tg=c01((vh*1.02-cr.top)/Math.max(1,Math.min(cr.height,vh*.5)));
      gv+=(tg-gv)*.14;
@@ -958,7 +977,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #123ec3;outline-offset:3p
      hs.forEach((h,i)=>h.style.transform=`scaleX(${ez(c01((gv-.16-i*.06)/.3))})`);
      cs.forEach((c,i)=>c.style.opacity=ez(c01((gv-.12-i*.07)/.3)));
      /* coffee badge: in once the hero is mostly gone, lifted clear of the footer; nav tint once the page is scrolling */
-     brew.classList.toggle('show',locked&&performance.now()-lockT>5000);brew.style.transform=`translateY(${-Math.max(lonC.classList.contains('gone')?0:44,vh-foot.getBoundingClientRect().top)}px)`;
+     const br=brew.getBoundingClientRect(),ar=acta.getBoundingClientRect(),hit=br.left<ar.right+8&&br.right>ar.left-8&&br.top<ar.bottom+8&&br.bottom>ar.top-8;
+     brew.classList.toggle('show',locked&&performance.now()-lockT>5000&&!hit);brew.style.transform=`translateY(${-Math.max(lonC.classList.contains('gone')?0:44,vh-foot.getBoundingClientRect().top)}px)`;
      nav.classList.toggle('solid',locked&&scrollY>vh*.12);
      requestAnimationFrame(loop)})();}
 
@@ -1123,7 +1143,7 @@ cells.forEach((cell,i)=>cell.addEventListener('click',e=>{
   if(active===i&&!li){active=-1;cell.classList.remove('on');detail.classList.remove('show');return;}
   cells.forEach(c=>c.classList.remove('on'));cell.classList.add('on');active=i;
   showTab(i,k);detail.classList.add('show');
-  setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:'center'}),300);
+  setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:innerWidth<=700?'start':'center'}),300);
 }));
 </script>
 <script>
