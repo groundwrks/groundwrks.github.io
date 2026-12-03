@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f0eee9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%230a0f1e' d='M50 0C54 32 68 46 100 50C68 54 54 68 50 100C46 68 32 54 0 50C32 46 46 32 50 0Z'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 /* palette + grid tokens lifted from happyrobot.ai */
 :root{
@@ -398,7 +398,7 @@ nav .side .busy .bot{animation:botspin 2.8s linear infinite}
 @media(max-width:1100px){.pbody{grid-template-columns:minmax(0,1fr)}.pl{min-width:0}.stk{height:470px}}
 @media(max-width:700px){.stk .cd{width:78%}.stk .cd:nth-child(2){left:20%}}   /* phones: mock cards stay inside the panel */
 @media(prefers-reduced-motion:reduce){.cd{animation:none}}
-nav .side .busy{display:inline-flex;align-items:center;gap:6px;color:#0a1022;font-size:13px;letter-spacing:0;font-weight:400;cursor:default;white-space:nowrap}
+nav .side .busy{display:inline-flex;align-items:center;gap:6px;color:#0a1022;opacity:.92;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-style:italic;font-weight:400;cursor:default;white-space:nowrap}   /* same label as About, italic because it is a status, not a link */
 .assess .cta{color:#f0eee9;height:44px;padding:0 20px;font-size:13px;letter-spacing:0;text-transform:none;font-weight:400;border:0}
 .assess .cta .cof{margin-right:0}.cta:has(.cof){gap:6px}
 .assess .cta:hover{background:#091e5d;color:#fff}
@@ -440,6 +440,35 @@ a:focus-visible,button:focus-visible{outline:2px solid #123ec3;outline-offset:3p
   #aboutPop .steps{gap:32px;margin-top:48px}
   #aboutPop .steps svg{width:52px;height:52px;margin-bottom:16px}
   #aboutPop .steps p{font-size:14.5px}
+  /* nav: logo left, About · Offerings · status right, labels a touch bigger */
+  nav .wrap{grid-template-columns:auto 1fr auto;column-gap:14px}
+  nav .l{gap:14px;margin-right:0}nav .l a+a{display:inline}nav .r{gap:0}
+  nav .logo .lsvg{height:11px}
+  nav .side a:not(.cta),#about{font-size:11px;letter-spacing:.1em}
+  nav .side .busy{font-size:11px;letter-spacing:.06em;gap:4px}
+  @media(max-width:440px){nav .side .busy .bt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}   /* narrow phones: no room for the words, the robot stays */
+  .inkfoot footer .label{font-size:11px}
+  /* the hero settles to a shorter screen once the intro has played */
+  .seq.done,.seq.done .stick{height:clamp(440px,58svh,520px)}
+  .key.h.b{bottom:8%}
+  .copy{padding-top:56px}
+  /* compact cards */
+  .pillars{padding:40px 0 48px}
+  .pillars .sec-head{margin-bottom:20px}
+  .cells .cell{padding:18px 18px 4px;border-radius:14px}
+  .cell .t{font-size:25px;padding-right:40px}
+  .cell .d{font-size:15px;line-height:1.45;margin-top:8px}
+  .cell .caps{margin-top:12px}
+  .cell .caps li{font-size:14.5px;padding:10px 0}
+  .cell>.open{right:16px;top:14px}.cell .arr{width:30px;height:30px;font-size:13px}
+  /* assess: one small row, balls left, line and button right */
+  .assess{grid-template-columns:26% 1fr;margin-top:24px}
+  .assess .viz{--k:.24;min-height:0;border-bottom:0}
+  .assess .say{padding:16px 0 16px 14px;gap:10px}
+  .assess h3{font-size:16.5px;line-height:1.2}
+  .assess h3 br{display:none}
+  .assess .cta{height:34px;padding:0 12px;font-size:12px}
+  .assess .cta .cof{display:none}
   #aboutPop .close{top:14px;right:12px;padding:10px 12px;border-radius:999px;background:rgba(10,15,30,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:.9}
 }
 </style>
@@ -472,7 +501,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #123ec3;outline-offset:3p
 <nav id="nav"><div class="wrap">
   <div class="side l"><a href="#about" id="aboutNav">About</a><a href="#pillars">Offerings</a></div>
   <a href="#top" class="logo" id="logo"><span class="lt"><svg class="lsvg" viewBox="0 0 537.68 61.12" role="img" aria-label="GroundWrks"><use href="#lg"/></svg></span><canvas id="logoDots"></canvas></a>
-  <div class="side r"><span class="busy"><span class="cof bot" aria-hidden="true">🤖</span>Busy building</span></div>
+  <div class="side r"><span class="busy"><span class="cof bot" aria-hidden="true">🤖</span><span class="bt">Busy building</span></span></div>
 </div></nav>
 
 <header class="seq" id="top">
@@ -501,7 +530,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #123ec3;outline-offset:3p
       <div class="open"><i class="arr">↗</i></div></button>
   </div>
   <div class="detail" id="detail"><div><div class="panel" id="panel"></div></div></div>
-  <div class="assess"><div class="viz" aria-hidden="true"><i style="--d:340px;--c:#091e5d;left:12%;top:calc(var(--w)*-.34)"><b class="mesh"></b></i><i style="--d:220px;--c:#b06a38;left:41%;bottom:calc(var(--w)*-.55)"><b class="mesh"></b></i><i style="--d:72px;--c:#4f7a5c;left:63%;top:calc(var(--w)*.45)"><b class="mesh"></b></i><i style="--d:160px;--c:#8fa3c7;left:76%;top:calc(var(--w)*-.44)"><b class="mesh"></b></i></div><div class="say"><h3>Not sure where to improve<br>and automate?</h3><a class="cta" href="https://cal.com/groundwrks/consultation" target="_blank" rel="noopener"><span class="cof">☕</span>Book a 30-minute consultation</a></div></div>
+  <div class="assess"><div class="viz" aria-hidden="true"><i style="--d:340px;--c:#091e5d;left:12%;top:calc(var(--w)*-.34)"><b class="mesh"></b></i><i style="--d:220px;--c:#b06a38;left:41%;bottom:calc(var(--w)*-.55)"><b class="mesh"></b></i><i style="--d:72px;--c:#4f7a5c;left:63%;top:calc(var(--w)*.45)"><b class="mesh"></b></i><i style="--d:160px;--c:#8fa3c7;left:76%;top:calc(var(--w)*-.44)"><b class="mesh"></b></i></div><div class="say"><h3>Not sure where to improve <br>and automate?</h3><a class="cta" href="https://cal.com/groundwrks/consultation" target="_blank" rel="noopener"><span class="cof">☕</span>Book a 30-minute consultation</a></div></div>
 </div></section>
 
 <div class="inkfoot">
@@ -865,7 +894,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #123ec3;outline-offset:3p
   /* the intro has played: collapse the hero to one screen and keep the reader's place, so they can't scroll back into it */
   function lock(){
     if(locked)return;locked=true;lockT=performance.now();auto=false;
-    const to=Math.max(0,scrollY-(seq.offsetHeight-innerHeight));seq.classList.add('done');window.scrollTo({top:to,behavior:'instant'});
+    const h0=seq.offsetHeight;seq.classList.add('done');const to=Math.max(0,scrollY-(h0-seq.offsetHeight));window.scrollTo({top:to,behavior:'instant'});
     x.clearRect(0,0,VW,VH);copy.style.opacity=1;copy.style.transform='none';copy.style.pointerEvents='auto';
     lgEl.style.opacity=1;lgEl.style.transform='none';nav.classList.add('show');about.classList.add('gone');londonC.classList.add('gone');
     tgt.classList.remove('on');hint.style.opacity=0;stick.style.cursor='';[kT,kV,kB].forEach(k=>k.style.transform='none');
